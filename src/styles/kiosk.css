@@ -107,7 +107,7 @@
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; }
 .stats div { padding: 12px 14px; border-radius: 12px; background: var(--bg); }
 .stats dt { font-size: 0.78rem; color: var(--muted); }
-.stats dd { margin: 4px 0 0; font-size: 1.05rem; font-weight: 600; }
+.stats dd { margin: 4px 0 0; font-size: 1.05rem; font-weight: 600; white-space: nowrap; }
 
 .progress-block__head {
   display: flex;
@@ -118,7 +118,7 @@
   color: var(--muted);
 }
 .progress-block__head strong { color: var(--text); font-size: 1rem; }
-.clock-tab__past { align-self: flex-start; }
+.clock-tab__links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 
 .notice { display: flex; gap: 12px; padding: 14px; border-radius: 12px; font-size: 0.9rem; }
 .notice--warn { background: var(--warn-soft); color: var(--warn); }
@@ -127,47 +127,6 @@
 .fix__row { display: flex; gap: 8px; margin-top: 4px; }
 .fix__row input { flex: 1; }
 .fix .form-error { margin: 0; }
-
-/* Time log tab */
-.log { display: flex; flex-direction: column; gap: 18px; }
-.log__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--bg);
-}
-.log__bar strong { font-size: 1.15rem; }
-.log__month header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.log__month h3 { color: var(--text); }
-.log__month ul { list-style: none; margin: 0; padding: 0; }
-.log__row {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto auto;
-  gap: 12px;
-  align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-}
-.log__date { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
-.log__date strong { font-size: 1.05rem; }
-.log__date small { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.log__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.log__times { font-size: 0.92rem; font-weight: 500; }
-.log__note { font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
-.log__hours { font-size: 0.92rem; font-weight: 600; }
-.log__row .icon-btn { opacity: 0.5; }
-.log__row:hover .icon-btn { opacity: 1; }
 
 /* Past hours form */
 .past { display: flex; flex-direction: column; gap: 16px; align-items: stretch; }
@@ -189,4 +148,7 @@
   .row__numbers { justify-content: flex-start; }
   .row__name { white-space: normal; }
   .punch__elapsed { font-size: 2.2rem; }
+  .stats { gap: 8px; }
+  .stats div { padding: 10px; }
+  .stats dd { font-size: 0.88rem; }
 }

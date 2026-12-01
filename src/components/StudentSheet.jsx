@@ -2,13 +2,12 @@ import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
 import { splitName } from '../utils/roster'
 import ClockTab from './ClockTab'
-import TimeLog from './TimeLog'
 import PastHoursForm from './PastHoursForm'
 
-// Slides in from the right when a name is tapped. Two tabs: time in/out, and the full time log.
+// Centered window that opens when a name is tapped: time in/out, progress, downloads.
 export default function StudentSheet({ row, onClose, onDone }) {
-  const [tab, setTab] = useState('clock') // clock | log | past
-  const { student, entries } = row
+  const [addingPast, setAddingPast] = useState(false)
+  const { student } = row
   const { last, given } = splitName(student.fullName)
 
   useEffect(() => {
@@ -23,7 +22,7 @@ export default function StudentSheet({ row, onClose, onDone }) {
 
   return (
     <div className="sheet-backdrop" onMouseDown={onClose}>
-      <aside
+      <div
         className="sheet"
         role="dialog"
         aria-modal="true"
@@ -43,30 +42,19 @@ export default function StudentSheet({ row, onClose, onDone }) {
           </button>
         </header>
 
-        {tab !== 'past' && (
-          <div className="segmented sheet__tabs" role="tablist">
-            <button type="button" role="tab" aria-selected={tab === 'clock'} className={tab === 'clock' ? 'is-on' : ''} onClick={() => setTab('clock')}>
-              Time in / out
-            </button>
-            <button type="button" role="tab" aria-selected={tab === 'log'} className={tab === 'log' ? 'is-on' : ''} onClick={() => setTab('log')}>
-              My time log{entries.length ? ` (${entries.length})` : ''}
-            </button>
-          </div>
-        )}
-
         <div className="sheet__body">
-          {tab === 'clock' && <ClockTab row={row} onDone={onDone} onAddPast={() => setTab('past')} />}
-          {tab === 'log' && <TimeLog row={row} />}
-          {tab === 'past' && (
+          {addingPast ? (
             <PastHoursForm
               studentId={student.id}
               firstName={given.split(' ')[0] || last}
-              onCancel={() => setTab('clock')}
+              onCancel={() => setAddingPast(false)}
               onDone={onDone}
             />
+          ) : (
+            <ClockTab row={row} onDone={onDone} onAddPast={() => setAddingPast(true)} />
           )}
         </div>
-      </aside>
+      </div>
     </div>
   )
 }

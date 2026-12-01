@@ -7,6 +7,7 @@ import { workedMinutes } from '../utils/stats'
 import { formatElapsed, formatHours, formatTime } from '../utils/time'
 import ProgressBar from './ProgressBar'
 import FixTimeOut from './FixTimeOut'
+import DownloadLog from './DownloadLog'
 
 // The big Time in / Time out button with today's status and overall progress.
 export default function ClockTab({ row, onDone, onAddPast }) {
@@ -87,9 +88,12 @@ export default function ClockTab({ row, onDone, onAddPast }) {
         <ProgressBar minutes={minutes} requiredHours={student.requiredHours} size="lg" ticks />
       </div>
 
-      <button type="button" className="link-btn clock-tab__past" onClick={onAddPast}>
-        <History size={16} /> Log hours from before this app
-      </button>
+      <div className="clock-tab__links">
+        <DownloadLog row={row} />
+        <button type="button" className="link-btn" onClick={onAddPast}>
+          <History size={16} /> Log hours from before this app
+        </button>
+      </div>
     </div>
   )
 }

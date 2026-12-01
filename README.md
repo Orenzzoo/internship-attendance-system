@@ -8,15 +8,15 @@ you leave. Everyone's progress toward the 400-hour requirement is on the same sc
 
 - **One screen**: every intern as a card with their status (in since 8:02 AM, out, not in yet)
   and a progress bar to 400 hours. Search by name or filter by section.
-- **Tap your name, then Time in / Time out.** The side panel closes on its own and shows a
+- **Tap your name, then Time in / Time out.** The window closes on its own and shows a
   confirmation with **Undo** in case someone tapped the wrong name.
 - **Task note** on time out (optional).
 - **Log hours from before this app**: add a total covering several days, or one day's hours.
 - **Lunch break**: 60 minutes comes off any shift longer than 5 hours.
 - **Forgot to time out?** That day counts as zero, and the next time you tap your name it asks
   what time you left.
-- **My time log**: tap your name, open the second tab to see every entry grouped by month,
-  delete mistakes, and **Export PDF** for a daily time record with signature lines.
+- **Download time logs (PDF)**: in the window that opens when you tap your name. Gives a daily
+  time record of every entry with totals and signature lines.
 - Updates every 30 seconds, so a phone and the station laptop stay in sync. Works on phones too.
 
 ## How data is stored
@@ -68,7 +68,7 @@ src/
   api/                  Supabase client, plus a localStorage version for demo mode
   store/                class list, everyone's entries, time in/out actions
   pages/KioskPage.jsx   the one screen: search, name cards
-  components/           header with clock, name rows, side sheet (time in/out, time log), toast
+  components/           header with clock, name rows, student window, toast
   utils/                time formatting, hour math, per-student status, PDF export
   styles/               page styles; colors live in index.css
 supabase/               database schema and class list template
