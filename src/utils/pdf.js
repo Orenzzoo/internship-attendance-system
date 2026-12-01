@@ -4,6 +4,7 @@ import { sortEntries, workedMinutes } from './stats'
 import { describeEntry } from './entries'
 import { splitName } from './roster'
 import { formatDate, formatHours, toDateKey, toDecimalHours } from './time'
+import nuLogo from '../assets/nu-logo.webp'
 
 // Same navy / gold as the app (jsPDF wants RGB arrays).
 const NAVY = [27, 34, 96]
@@ -16,13 +17,29 @@ const SOFT = [238, 240, 251]
 
 const LONG_DATE = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }
 
+// jsPDF can't read WebP, so the logo is redrawn as a PNG in the browser first.
+async function loadLogo() {
+  const img = new Image()
+  img.src = nuLogo
+  await img.decode()
+  const height = 200 // plenty for a 52pt-tall logo in print
+  const width = Math.round((img.naturalWidth / img.naturalHeight) * height)
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  canvas.getContext('2d').drawImage(img, 0, 0, width, height)
+  return { data: canvas.toDataURL('image/png'), ratio: width / height }
+}
+
 // Downloads one intern's full time log as an A4 daily time record.
-export function exportTimeLogPdf(row) {
-  const { doc, file } = buildTimeLogPdf(row)
+export async function exportTimeLogPdf(row) {
+  // A missing logo shouldn't stop the download.
+  const logo = await loadLogo().catch(() => null)
+  const { doc, file } = buildTimeLogPdf(row, logo)
   doc.save(file)
 }
 
-export function buildTimeLogPdf(row) {
+export function buildTimeLogPdf(row, logo = null) {
   const { student, entries, minutes, remaining } = row
   const doc = new jsPDF({ unit: 'pt', format: 'a4' })
   const W = doc.internal.pageSize.getWidth()
@@ -35,11 +52,18 @@ export function buildTimeLogPdf(row) {
   doc.rect(0, 0, W, 72, 'F')
   doc.setFillColor(...GOLD)
   doc.rect(0, 72, W, 3, 'F')
+  let textX = M
+  if (logo) {
+    const logoH = 52
+    const logoW = logoH * logo.ratio
+    doc.addImage(logo.data, logo.format || 'PNG', M, 10, logoW, logoH)
+    textX = M + logoW + 12
+  }
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold').setFontSize(15)
-  doc.text('National University Fairview', M, 33)
+  doc.text('National University Fairview', textX, 33)
   doc.setFont('helvetica', 'normal').setFontSize(10)
-  doc.text('On-the-job training · Daily time record', M, 52)
+  doc.text('On-the-job training · Daily time record', textX, 52)
   doc.setFontSize(9)
   doc.text(`Generated ${formatDate(toDateKey(today), LONG_DATE)}`, W - M, 52, { align: 'right' })
 

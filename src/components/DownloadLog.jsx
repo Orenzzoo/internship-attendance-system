@@ -12,7 +12,7 @@ export default function DownloadLog({ row }) {
     try {
       // jsPDF is big, so it only loads when someone downloads.
       const { exportTimeLogPdf } = await import('../utils/pdf')
-      exportTimeLogPdf(row)
+      await exportTimeLogPdf(row)
     } catch (err) {
       setError(`Couldn’t make the PDF: ${err.message}`)
     } finally {
