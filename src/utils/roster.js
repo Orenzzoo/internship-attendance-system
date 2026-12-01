@@ -59,11 +59,19 @@ export function initials(name) {
 
 const SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'v'])
 
-// Last word of the name, skipping suffixes: "Ricardo (Abat) Antonio Jr" -> "Antonio".
+// "Ricardo (Abat) Antonio Jr" -> { surname: 'Antonio', last: 'Antonio Jr', given: 'Ricardo (Abat)' }
+export function splitName(name) {
+  const words = name.split(/\s+/).filter(Boolean)
+  const suffix = []
+  while (words.length > 1 && SUFFIXES.has(words.at(-1).replace(/\./g, '').toLowerCase())) {
+    suffix.unshift(words.pop())
+  }
+  const surname = words.pop() || name
+  return { surname, last: [surname, ...suffix].join(' '), given: words.join(' ') }
+}
+
 export function surname(name) {
-  const words = name.replace(/[.,]/g, '').split(/\s+/).filter(Boolean)
-  while (words.length > 1 && SUFFIXES.has(words.at(-1).toLowerCase())) words.pop()
-  return words.at(-1) || name
+  return splitName(name).surname
 }
 
 // Class-list order: by surname, then by full name for anyone sharing one.

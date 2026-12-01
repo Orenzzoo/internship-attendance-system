@@ -1,7 +1,5 @@
 import { useAttendance } from './store/context'
-import Header from './components/Header'
 import StatusScreen from './components/StatusScreen'
-import Banners from './components/Banners'
 import KioskPage from './pages/KioskPage'
 
 export default function App() {
@@ -20,12 +18,8 @@ export default function App() {
 
   return (
     <div className="app">
-      <Header />
-      <main className="container">
-        <Banners />
-        <KioskPage />
-      </main>
-      <footer className="footer">National University Fairview · OJT attendance</footer>
+      <KioskPage />
+      <footer className="footer">National University Fairview · On-the-job training</footer>
     </div>
   )
 }

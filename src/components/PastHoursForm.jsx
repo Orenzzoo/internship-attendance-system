@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import { useAttendance } from '../store/context'
 import Field from './Field'
-import { toDateKey } from '../utils/time'
+import { formatHours, toDateKey } from '../utils/time'
 
 // Hours rendered before the app existed: one total, or a single day.
-export default function PastHoursForm({ studentId, onCancel, onSaved }) {
-  const { busy, addEntry } = useAttendance()
+export default function PastHoursForm({ studentId, firstName, onCancel, onDone }) {
+  const { busy, addEntry, deleteEntry } = useAttendance()
   const [hours, setHours] = useState('')
   const [date, setDate] = useState(toDateKey(new Date()))
   const [carryOver, setCarryOver] = useState(true)
@@ -26,13 +27,20 @@ export default function PastHoursForm({ studentId, onCancel, onSaved }) {
       notes: carryOver ? 'Hours rendered before using the attendance app' : '',
       carryOver,
     })
-    if (saved) onSaved(saved)
+    if (saved) {
+      onDone({ message: `Added ${formatHours(saved.minutes)} for ${firstName}`, undo: () => deleteEntry(saved.id) })
+    }
   }
 
   return (
     <form className="past" onSubmit={submit}>
-      <h3>Log hours from before this app</h3>
-      <p className="muted">Add the hours you already rendered so your total is right.</p>
+      <button type="button" className="link-btn" onClick={onCancel}>
+        <ArrowLeft size={16} /> Back
+      </button>
+      <div>
+        <h3>Log hours from before this app</h3>
+        <p className="muted">Add the hours you already rendered so your total is right.</p>
+      </div>
 
       <div className="form-grid">
         <Field label="Hours" hint="7.5 = 7 hours 30 minutes">
@@ -61,10 +69,9 @@ export default function PastHoursForm({ studentId, onCancel, onSaved }) {
 
       {error && <p className="form-error">{error}</p>}
 
-      <div className="modal__actions">
-        <button type="button" className="btn btn--ghost" onClick={onCancel}>Back</button>
-        <button type="submit" className="btn btn--primary" disabled={busy}>{busy ? 'Saving…' : 'Add hours'}</button>
-      </div>
+      <button type="submit" className="btn btn--primary btn--big" disabled={busy}>
+        {busy ? 'Saving…' : 'Add hours'}
+      </button>
     </form>
   )
 }
