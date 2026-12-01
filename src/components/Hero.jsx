@@ -1,4 +1,5 @@
 import { useNow } from '../utils/useNow'
+import nuLogo from '../assets/nu-logo.webp'
 
 const CLOCK = new Intl.DateTimeFormat('en-PH', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })
 
@@ -17,7 +18,7 @@ export default function Hero({ onDuty, total, children }) {
       <div className="hero__inner">
         <div className="hero__top">
           <div className="brand">
-            <span className="brand__mark" aria-hidden="true">NU</span>
+            <img className="brand__logo" src={nuLogo} alt="" aria-hidden="true" />
             <div>
               <div className="brand__title">OJT Attendance</div>
               <div className="brand__sub">National University Fairview</div>
