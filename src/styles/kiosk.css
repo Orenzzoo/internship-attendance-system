@@ -152,3 +152,51 @@
   .stats div { padding: 10px; }
   .stats dd { font-size: 0.88rem; }
 }
+
+/* Delete-only list of time logs in the student window */
+.link-btn--danger { color: var(--danger); }
+.logs {
+  list-style: none;
+  margin: 0;
+  padding: 4px 12px;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.logs__row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 0.88rem;
+}
+.logs__row + .logs__row { border-top: 1px solid var(--border); }
+.logs__row.is-confirming { grid-template-columns: 92px minmax(0, 1fr) auto; }
+.logs__date { font-weight: 600; white-space: nowrap; }
+.logs__times { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logs__hours { font-weight: 600; white-space: nowrap; }
+.logs__confirm { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--danger); }
+.logs__confirm button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.logs__yes { background: var(--danger); color: #fff; }
+.logs__yes:hover:not(:disabled) { background: #a61f25; }
+.logs__no { background: var(--card); border-color: var(--border-strong) !important; color: var(--text); }
+
+@media (max-width: 600px) {
+  .logs { padding: 4px 10px; }
+  .logs__row { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 0; padding: 8px 0; }
+  .logs__row.is-confirming { grid-template-columns: minmax(0, 1fr) auto; }
+  .logs__date { grid-column: 1; }
+  .logs__times { grid-column: 1; grid-row: 2; font-size: 0.82rem; }
+  .logs__hours, .logs__confirm { grid-row: 1 / span 2; }
+  .logs__row .icon-btn { grid-row: 1 / span 2; }
+}

@@ -103,8 +103,8 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: grid;
-  place-items: center;
+  /* flex + margin:auto centers it but still scrolls from the top when it's taller than the screen */
+  display: flex;
   padding: 24px 16px;
   overflow-y: auto;
   background: rgba(18, 21, 46, 0.45);
@@ -112,6 +112,7 @@
   animation: fade 0.15s ease-out;
 }
 .sheet {
+  margin: auto;
   width: min(460px, 100%);
   background: var(--card);
   border-radius: 20px;

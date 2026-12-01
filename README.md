@@ -15,6 +15,8 @@ you leave. Everyone's progress toward the 400-hour requirement is on the same sc
 - **Lunch break**: 60 minutes comes off any shift longer than 5 hours.
 - **Forgot to time out?** That day counts as zero, and the next time you tap your name it asks
   what time you left.
+- **Delete a time log**: in the same window, open the list and delete a wrong entry (with a
+  confirm step). Times can't be edited, only deleted.
 - **Download time logs (PDF)**: in the window that opens when you tap your name. Gives a daily
   time record of every entry with totals and signature lines.
 - Updates every 30 seconds, so a phone and the station laptop stay in sync. Works on phones too.

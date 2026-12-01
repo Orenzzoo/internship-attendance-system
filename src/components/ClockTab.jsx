@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { History, LogIn, LogOut } from 'lucide-react'
+import { History, LogIn, LogOut, Trash2 } from 'lucide-react'
 import { useAttendance } from '../store/context'
 import { useNow } from '../utils/useNow'
 import { splitName } from '../utils/roster'
@@ -8,12 +8,14 @@ import { formatElapsed, formatHours, formatTime } from '../utils/time'
 import ProgressBar from './ProgressBar'
 import FixTimeOut from './FixTimeOut'
 import DownloadLog from './DownloadLog'
+import DeleteLogs from './DeleteLogs'
 
 // The big Time in / Time out button with today's status and overall progress.
 export default function ClockTab({ row, onDone, onAddPast }) {
   const { busy, timeIn, timeOut, deleteEntry, updateEntry } = useAttendance()
   const now = useNow(1000)
   const [note, setNote] = useState('')
+  const [showLogs, setShowLogs] = useState(false)
   const { student, active, forgotten, minutes, remaining, todayMinutes, lastOutToday } = row
   const name = splitName(student.fullName).given.split(' ')[0] || student.fullName
 
@@ -93,7 +95,19 @@ export default function ClockTab({ row, onDone, onAddPast }) {
         <button type="button" className="link-btn" onClick={onAddPast}>
           <History size={16} /> Log hours from before this app
         </button>
+        {row.entries.length > 0 && (
+          <button
+            type="button"
+            className="link-btn link-btn--danger"
+            aria-expanded={showLogs}
+            onClick={() => setShowLogs((v) => !v)}
+          >
+            <Trash2 size={16} /> {showLogs ? 'Hide time logs' : 'Delete a time log'}
+          </button>
+        )}
       </div>
+
+      {showLogs && <DeleteLogs entries={row.entries} />}
     </div>
   )
 }
