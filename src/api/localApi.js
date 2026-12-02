@@ -3,12 +3,15 @@
 const KEY = 'nu-ojt-demo:v1'
 
 const SAMPLE_STUDENTS = [
-  ['Sample Student One', 'IT235'],
-  ['Sample Student Two', 'IT235'],
-  ['Sample Student Three', 'IT235'],
-  ['Sample Student Four', 'IT232'],
-  ['Sample Student Five', 'IT232'],
-].map(([fullName, section], i) => ({ id: `demo-${i + 1}`, fullName, section, requiredHours: 400 }))
+  ['Sample Student One', 'IT235', 'nu'],
+  ['Sample Student Two', 'IT235', 'nu'],
+  ['Sample Student Three', 'IT235', 'nu'],
+  ['Sample Student Four', 'IT232', 'nu'],
+  ['Sample Student Five', 'IT232', 'nu'],
+  ['Sample BulSU Student One', '', 'bulsu'],
+  ['Sample BulSU Student Two', '', 'bulsu'],
+  ['Sample Dela Cruz Student', '', 'bulsu'],
+].map(([fullName, section, school], i) => ({ id: `demo-${i + 1}`, fullName, section, school, requiredHours: 400 }))
 
 function read() {
   try {

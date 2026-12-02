@@ -23,7 +23,7 @@ export default function StudentRow({ row, onSelect }) {
             <strong>{last}</strong>{given && <>, {given}</>}
           </span>
           <span className="row__meta">
-            <span className="row__section">{student.section}</span>
+            {student.section && <span className="row__section">{student.section}</span>}
             <span className={`row__status row__status--${status.tone}`}>{status.label}</span>
           </span>
         </span>

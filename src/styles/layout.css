@@ -2,8 +2,8 @@
 /* The station photo sits under a heavy navy wash so it reads as texture, not a picture. */
 .hero {
   background:
-    radial-gradient(1200px 300px at 85% -40%, rgba(242, 194, 48, 0.14), transparent 60%),
-    linear-gradient(180deg, rgba(27, 34, 96, 0.9) 0%, rgba(22, 28, 82, 0.96) 100%),
+    radial-gradient(1200px 300px at 85% -40%, var(--hero-glow), transparent 60%),
+    linear-gradient(180deg, var(--hero-top) 0%, var(--hero-bottom) 100%),
     url('../assets/station.jpg') center 38% / cover no-repeat,
     var(--navy);
   color: #fff;
@@ -90,7 +90,7 @@
   position: relative;
   z-index: 2;
 }
-.search:focus-within { box-shadow: var(--shadow-lg), 0 0 0 3px rgba(242, 194, 48, 0.6); }
+.search:focus-within { box-shadow: var(--shadow-lg), 0 0 0 3px var(--gold); }
 .search input {
   border: 0;
   padding: 20px 0;
@@ -216,4 +216,33 @@
   .sheet-backdrop { padding: 16px 12px; }
   .sheet__head { padding: 20px 20px 4px; }
   .sheet__body { padding: 14px 20px 20px; }
+}
+
+/* School switch button in the header */
+.hero__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+.switch:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); }
+.switch img { width: 26px; height: 26px; object-fit: contain; }
+.switch svg { opacity: 0.7; }
+
+@media (max-width: 600px) {
+  .hero__top { align-items: flex-start; }
+  .hero__duty { display: none; }
+  .switch span { display: none; }
+  .switch { padding: 5px 10px 5px 6px; }
 }

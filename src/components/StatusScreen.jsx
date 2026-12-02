@@ -1,13 +1,14 @@
 import { RefreshCw } from 'lucide-react'
-import nuLogo from '../assets/nu-logo.webp'
+import { useAttendance } from '../store/context'
 
 // Full-page loading or error state, shown before the app has its data.
 export default function StatusScreen({ title, message, onRetry }) {
+  const { school } = useAttendance()
   return (
     <div className="status-screen">
       <img
         className={`status-screen__logo${onRetry ? '' : ' is-loading'}`}
-        src={nuLogo}
+        src={school.logo}
         alt=""
         aria-hidden="true"
       />

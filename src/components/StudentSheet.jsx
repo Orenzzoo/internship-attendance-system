@@ -31,7 +31,7 @@ export default function StudentSheet({ row, onClose, onDone }) {
       >
         <header className="sheet__head">
           <div className="sheet__who">
-            <span className="sheet__section">{student.section}</span>
+            {student.section && <span className="sheet__section">{student.section}</span>}
             <h2 id="sheet-title">
               <span>{last}</span>
               {given && <small>{given}</small>}

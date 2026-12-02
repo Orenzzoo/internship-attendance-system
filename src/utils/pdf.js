@@ -4,23 +4,20 @@ import { sortEntries, workedMinutes } from './stats'
 import { describeEntry } from './entries'
 import { splitName } from './roster'
 import { formatDate, formatHours, toDateKey, toDecimalHours } from './time'
-import nuLogo from '../assets/nu-logo.webp'
+import { SCHOOLS } from '../schools'
 
-// Same navy / gold as the app (jsPDF wants RGB arrays).
-const NAVY = [27, 34, 96]
-const GOLD = [242, 194, 48]
+// Brand colors come from the school; these neutrals are shared (jsPDF wants RGB arrays).
 const TEXT = [18, 21, 46]
 const MUTED = [107, 112, 144]
 const LINE = [222, 225, 235]
 const ZEBRA = [248, 249, 252]
-const SOFT = [238, 240, 251]
 
 const LONG_DATE = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }
 
 // jsPDF can't read WebP, so the logo is redrawn as a PNG in the browser first.
-async function loadLogo() {
+async function loadLogo(src) {
   const img = new Image()
-  img.src = nuLogo
+  img.src = src
   await img.decode()
   const height = 200 // plenty for a 52pt-tall logo in print
   const width = Math.round((img.naturalWidth / img.naturalHeight) * height)
@@ -32,15 +29,16 @@ async function loadLogo() {
 }
 
 // Downloads one intern's full time log as an A4 daily time record.
-export async function exportTimeLogPdf(row) {
+export async function exportTimeLogPdf(row, school = SCHOOLS[0]) {
   // A missing logo shouldn't stop the download.
-  const logo = await loadLogo().catch(() => null)
-  const { doc, file } = buildTimeLogPdf(row, logo)
+  const logo = await loadLogo(school.logo).catch(() => null)
+  const { doc, file } = buildTimeLogPdf(row, logo, school)
   doc.save(file)
 }
 
-export function buildTimeLogPdf(row, logo = null) {
+export function buildTimeLogPdf(row, logo = null, school = SCHOOLS[0]) {
   const { student, entries, minutes, remaining } = row
+  const { primary: NAVY, accent: GOLD, soft: SOFT } = school.pdf
   const doc = new jsPDF({ unit: 'pt', format: 'a4' })
   const W = doc.internal.pageSize.getWidth()
   const H = doc.internal.pageSize.getHeight()
@@ -61,7 +59,7 @@ export function buildTimeLogPdf(row, logo = null) {
   }
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold').setFontSize(15)
-  doc.text('National University Fairview', textX, 33)
+  doc.text(school.name, textX, 33)
   doc.setFont('helvetica', 'normal').setFontSize(10)
   doc.text('On-the-job training · Daily time record', textX, 52)
   doc.setFontSize(9)
@@ -71,7 +69,7 @@ export function buildTimeLogPdf(row, logo = null) {
   doc.setTextColor(...TEXT).setFont('helvetica', 'bold').setFontSize(16)
   doc.text(student.fullName, M, 112)
   doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(...MUTED)
-  doc.text(`Section ${student.section}`, M, 130)
+  doc.text(student.section ? `Section ${student.section}` : school.name, M, 130)
 
   // Summary boxes
   const percent = Math.min(100, Math.floor((minutes / (student.requiredHours * 60)) * 100))

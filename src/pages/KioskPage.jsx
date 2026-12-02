@@ -11,7 +11,7 @@ import Toast from '../components/Toast'
 
 // The only screen: find your name, tap it, time in or out.
 export default function KioskPage() {
-  const { students, entries } = useAttendance()
+  const { students, entries, school, setSchool } = useAttendance()
   const now = useNow(30000)
   const [query, setQuery] = useState('')
   const [section, setSection] = useState('all')
@@ -22,7 +22,7 @@ export default function KioskPage() {
   // A to Z by surname across both sections, like a class list.
   const rows = buildRows(students, entries, now)
     .sort((a, b) => compareBySurname(a.student.fullName, b.student.fullName))
-  const sections = [...new Set(students.map((s) => s.section))].sort()
+  const sections = [...new Set(students.map((s) => s.section).filter(Boolean))].sort()
   const shown = rows.filter(
     (r) => (section === 'all' || r.student.section === section) && matchesQuery(r.student.fullName, query),
   )
@@ -38,9 +38,18 @@ export default function KioskPage() {
 
   const closeToast = useCallback(() => setToast(null), [])
 
+  // Start each school fresh: no leftover search, filter or open window.
+  const switchSchool = (id) => {
+    setSchool(id)
+    setQuery('')
+    setSection('all')
+    setSelectedId(null)
+    setToast(null)
+  }
+
   return (
     <>
-      <Hero onDuty={onDuty} total={rows.length}>
+      <Hero school={school} onSwitch={switchSchool} onDuty={onDuty} total={rows.length}>
         <label className="search">
           <Search size={20} aria-hidden="true" />
           <input
@@ -74,19 +83,21 @@ export default function KioskPage() {
               <h2>Interns</h2>
               <p className="muted">Tap your name to time in or out</p>
             </div>
-            <div className="segmented" role="group" aria-label="Section">
-              {['all', ...sections].map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  className={section === s ? 'is-on' : ''}
-                  aria-pressed={section === s}
-                  onClick={() => setSection(s)}
-                >
-                  {s === 'all' ? 'All' : s}
-                </button>
-              ))}
-            </div>
+            {sections.length > 1 && (
+              <div className="segmented" role="group" aria-label="Section">
+                {['all', ...sections].map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    className={section === s ? 'is-on' : ''}
+                    aria-pressed={section === s}
+                    onClick={() => setSection(s)}
+                  >
+                    {s === 'all' ? 'All' : s}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {shown.length ? (
@@ -96,7 +107,9 @@ export default function KioskPage() {
               ))}
             </ul>
           ) : (
-            <p className="empty">No one matches “{query}”.</p>
+            <p className="empty">
+              {students.length ? `No one matches “${query}”.` : `No interns added for ${school.short} yet.`}
+            </p>
           )}
         </section>
       </main>

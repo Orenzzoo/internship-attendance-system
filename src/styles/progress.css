@@ -14,7 +14,7 @@
   background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 100%);
   transition: width 0.6s ease;
 }
-.bar__fill--done { background: linear-gradient(90deg, #e0b000 0%, var(--gold) 100%); }
+.bar__fill--done { background: linear-gradient(90deg, var(--done-from) 0%, var(--gold) 100%); }
 
 .bar__ticks { position: relative; height: 18px; margin-top: 6px; }
 .bar__ticks span {

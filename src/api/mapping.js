@@ -12,7 +12,8 @@ const ENTRY_FIELDS = [
 ]
 
 export const ENTRY_COLUMNS = ['id', ...ENTRY_FIELDS.map(([, column]) => column)].join(', ')
-export const STUDENT_COLUMNS = 'id, full_name, section, required_hours'
+// '*' so the app keeps working before the school column is added (it then defaults to NU).
+export const STUDENT_COLUMNS = '*'
 
 // Only copies keys that are set, so a partial patch stays partial.
 export function toEntryRow(entry) {
@@ -36,5 +37,6 @@ export function fromStudentRow(row) {
     fullName: row.full_name,
     section: row.section,
     requiredHours: row.required_hours ?? 400,
+    school: row.school || 'nu',
   }
 }

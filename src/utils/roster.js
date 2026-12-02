@@ -66,9 +66,16 @@ export function splitName(name) {
   while (words.length > 1 && SUFFIXES.has(words.at(-1).replace(/\./g, '').toLowerCase())) {
     suffix.unshift(words.pop())
   }
-  const surname = words.pop() || name
+  const parts = [words.pop() || name]
+  // Filipino and Spanish surnames often start with a particle: Dela Paz, De los Santos, San Jose.
+  while (words.length > 1 && PARTICLES.has(words.at(-1).replace(/\./g, '').toLowerCase())) {
+    parts.unshift(words.pop())
+  }
+  const surname = parts.join(' ')
   return { surname, last: [surname, ...suffix].join(' '), given: words.join(' ') }
 }
+
+const PARTICLES = new Set(['de', 'del', 'dela', 'della', 'delas', 'delos', 'los', 'las', 'la', 'san', 'santa', 'sta', 'sto', 'santo', 'di', 'da', 'du', 'van', 'von'])
 
 export function surname(name) {
   return splitName(name).surname

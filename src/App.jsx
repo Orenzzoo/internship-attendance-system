@@ -3,7 +3,7 @@ import StatusScreen from './components/StatusScreen'
 import KioskPage from './pages/KioskPage'
 
 export default function App() {
-  const { status, loadError, reload } = useAttendance()
+  const { status, loadError, reload, school } = useAttendance()
 
   if (status === 'loading') return <StatusScreen title="Loading the class list…" />
   if (status === 'error') {
@@ -19,7 +19,7 @@ export default function App() {
   return (
     <div className="app">
       <KioskPage />
-      <footer className="footer">National University Fairview · On-the-job training</footer>
+      <footer className="footer">{school.name} · On-the-job training</footer>
     </div>
   )
 }

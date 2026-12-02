@@ -1,4 +1,5 @@
-/* NU Fairview navy and gold on quiet neutrals. Gold is an accent, never a fill for big areas. */
+/* NU Fairview navy and gold on quiet neutrals. Gold is an accent, never a fill for big areas.
+   The names say navy/gold, but they mean "brand dark" and "brand accent": BulSU swaps them below. */
 :root {
   --navy: #1b2260;
   --navy-2: #252e7a;
@@ -7,6 +8,11 @@
   --gold: #f2c230;
   --gold-soft: #fdf6dc;
   --gold-ink: #8a6b00;
+  --gold-hover: #e6b51c;
+  --done-from: #e0b000;
+  --hero-top: rgba(27, 34, 96, 0.9);
+  --hero-bottom: rgba(22, 28, 82, 0.96);
+  --hero-glow: rgba(242, 194, 48, 0.14);
 
   --bg: #f6f7fa;
   --card: #ffffff;
@@ -39,6 +45,22 @@
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'ss01';
+}
+
+/* Bulacan State University: deep brown, copper and orange from the BulSU seal */
+:root[data-school='bulsu'] {
+  --navy: #4a1d0e;
+  --navy-2: #62291a;
+  --blue: #a8471f;
+  --blue-soft: #f9ede5;
+  --gold: #f0a04b;
+  --gold-soft: #fdf0e1;
+  --gold-ink: #94500f;
+  --gold-hover: #e48d33;
+  --done-from: #d9822c;
+  --hero-top: rgba(74, 29, 14, 0.9);
+  --hero-bottom: rgba(52, 19, 8, 0.96);
+  --hero-glow: rgba(240, 160, 75, 0.18);
 }
 
 * { box-sizing: border-box; }
@@ -86,7 +108,7 @@ p { margin: 0; }
 .btn--ghost { background: var(--card); color: var(--text); border-color: var(--border-strong); }
 .btn--ghost:hover:not(:disabled) { border-color: var(--navy); }
 .btn--out { background: var(--gold); color: var(--navy); }
-.btn--out:hover:not(:disabled) { background: #e6b51c; }
+.btn--out:hover:not(:disabled) { background: var(--gold-hover); }
 .btn--big { width: 100%; padding: 16px 20px; font-size: 1.08rem; border-radius: 12px; }
 
 .icon-btn {

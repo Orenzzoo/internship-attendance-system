@@ -21,6 +21,13 @@ you leave. Everyone's progress toward the 400-hour requirement is on the same sc
   time record of every entry with totals and signature lines.
 - Updates every 30 seconds, so a phone and the station laptop stay in sync. Works on phones too.
 
+## Two schools
+
+The header has a **Switch to …** button that flips between National University Fairview and
+Bulacan State University. Each school has its own logo, colors and intern list; everything else
+is shared. The laptop remembers which school it was showing. Schools are set up in `src/schools.js`
+(logo, name, PDF colors) and `src/index.css` (screen colors under `:root[data-school='…']`).
+
 ## How data is stored
 
 Hours are saved in a [Supabase](https://supabase.com) database (free tier is plenty), so every
@@ -45,7 +52,9 @@ Without Supabase settings the app runs in **demo mode**: sample students, saved 
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which the app reads), or
    add `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` yourself.
 
-To add a student later, run an `insert` in the SQL Editor (see `seed.example.sql`).
+To add a student later, run an `insert` in the SQL Editor (see `seed.example.sql`). For a
+second school, run `supabase/migrations/002_add_school.sql` once, then insert students with
+`school` set to that school's id (`'bulsu'`).
 
 ## Run it locally
 

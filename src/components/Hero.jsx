@@ -1,11 +1,14 @@
+import { ArrowLeftRight } from 'lucide-react'
 import { useNow } from '../utils/useNow'
-import nuLogo from '../assets/nu-logo.webp'
+import { otherSchool } from '../schools'
 
 const CLOCK = new Intl.DateTimeFormat('en-PH', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })
 
-// Navy band at the top: brand, a big clock, and whatever sits under it (the search box).
-export default function Hero({ onDuty, total, children }) {
+// Top band: school logo, switch button, a big clock, and whatever sits under it (the search box).
+export default function Hero({ school, onSwitch, onDuty, total, children }) {
   const now = useNow(1000)
+  const next = otherSchool(school.id)
+
   // Built from parts: some browsers put a narrow no-break space before AM/PM.
   const parts = CLOCK.formatToParts(now)
   const part = (type) => parts.find((p) => p.type === type)?.value || ''
@@ -18,15 +21,23 @@ export default function Hero({ onDuty, total, children }) {
       <div className="hero__inner">
         <div className="hero__top">
           <div className="brand">
-            <img className="brand__logo" src={nuLogo} alt="" aria-hidden="true" />
+            <img className="brand__logo" src={school.logo} alt="" aria-hidden="true" />
             <div>
               <div className="brand__title">OJT Attendance</div>
-              <div className="brand__sub">National University Fairview</div>
+              <div className="brand__sub">{school.name}</div>
             </div>
           </div>
-          <div className="hero__duty">
-            <span className={`hero__dot${onDuty ? ' is-on' : ''}`} aria-hidden="true" />
-            <span><strong>{onDuty}</strong> of {total} on duty</span>
+
+          <div className="hero__actions">
+            <div className="hero__duty">
+              <span className={`hero__dot${onDuty ? ' is-on' : ''}`} aria-hidden="true" />
+              <span><strong>{onDuty}</strong> of {total} on duty</span>
+            </div>
+            <button type="button" className="switch" onClick={() => onSwitch(next.id)} title={`Switch to ${next.name}`}>
+              <img src={next.logo} alt="" aria-hidden="true" />
+              <span>Switch to {next.short}</span>
+              <ArrowLeftRight size={15} aria-hidden="true" />
+            </button>
           </div>
         </div>
 
