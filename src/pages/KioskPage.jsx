@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { useAttendance } from '../store/context'
 import { useNow } from '../utils/useNow'
@@ -18,6 +18,14 @@ export default function KioskPage() {
   const [selectedId, setSelectedId] = useState(null)
   const [toast, setToast] = useState(null)
   const searchRef = useRef(null)
+  // True for a moment after switching schools, so the logo and rows animate in.
+  const [switching, setSwitching] = useState(false)
+
+  useEffect(() => {
+    if (!switching) return
+    const id = setTimeout(() => setSwitching(false), 1200)
+    return () => clearTimeout(id)
+  }, [switching])
 
   // A to Z by surname across both sections, like a class list.
   const rows = buildRows(students, entries, now)
@@ -41,6 +49,7 @@ export default function KioskPage() {
   // Start each school fresh: no leftover search, filter or open window.
   const switchSchool = (id) => {
     setSchool(id)
+    setSwitching(true)
     setQuery('')
     setSection('all')
     setSelectedId(null)
@@ -48,7 +57,7 @@ export default function KioskPage() {
   }
 
   return (
-    <>
+    <div className={switching ? 'is-switching' : undefined}>
       <Hero school={school} onSwitch={switchSchool} onDuty={onDuty} total={rows.length}>
         <label className="search">
           <Search size={20} aria-hidden="true" />
@@ -101,9 +110,9 @@ export default function KioskPage() {
           </div>
 
           {shown.length ? (
-            <ul className="roster__list">
-              {shown.map((row) => (
-                <StudentRow key={row.student.id} row={row} onSelect={setSelectedId} />
+            <ul className="roster__list" key={school.id}>
+              {shown.map((row, i) => (
+                <StudentRow key={row.student.id} row={row} index={i} onSelect={setSelectedId} />
               ))}
             </ul>
           ) : (
@@ -116,6 +125,6 @@ export default function KioskPage() {
 
       {selected && <StudentSheet row={selected} onClose={() => setSelectedId(null)} onDone={finish} />}
       {toast && <Toast key={toast.id} message={toast.message} undo={toast.undo} onClose={closeToast} />}
-    </>
+    </div>
   )
 }

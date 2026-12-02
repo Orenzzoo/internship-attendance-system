@@ -21,10 +21,10 @@ export default function Hero({ school, onSwitch, onDuty, total, children }) {
       <div className="hero__inner">
         <div className="hero__top">
           <div className="brand">
-            <img className="brand__logo" src={school.logo} alt="" aria-hidden="true" />
+            <img key={school.id} className="brand__logo" src={school.logo} alt="" aria-hidden="true" />
             <div>
               <div className="brand__title">OJT Attendance</div>
-              <div className="brand__sub">{school.name}</div>
+              <div key={school.id} className="brand__sub">{school.name}</div>
             </div>
           </div>
 

@@ -4,13 +4,13 @@ import { splitName, studentStatus } from '../utils/roster'
 import ProgressBar from './ProgressBar'
 
 // One intern in the list, class-list style: surname first.
-export default function StudentRow({ row, onSelect }) {
+export default function StudentRow({ row, index = 0, onSelect }) {
   const { student, minutes, active } = row
   const { last, given } = splitName(student.fullName)
   const status = studentStatus(row)
 
   return (
-    <li>
+    <li style={{ '--i': index }}>
       <button
         type="button"
         className={`row${active ? ' is-on' : ''}`}

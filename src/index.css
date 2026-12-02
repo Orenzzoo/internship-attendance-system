@@ -1,3 +1,17 @@
+/* Registered as colors so switching schools blends them instead of jumping. */
+@property --navy { syntax: '<color>'; inherits: true; initial-value: #1b2260; }
+@property --navy-2 { syntax: '<color>'; inherits: true; initial-value: #252e7a; }
+@property --blue { syntax: '<color>'; inherits: true; initial-value: #2f3b9a; }
+@property --blue-soft { syntax: '<color>'; inherits: true; initial-value: #eef0fb; }
+@property --gold { syntax: '<color>'; inherits: true; initial-value: #f2c230; }
+@property --gold-soft { syntax: '<color>'; inherits: true; initial-value: #fdf6dc; }
+@property --gold-ink { syntax: '<color>'; inherits: true; initial-value: #8a6b00; }
+@property --gold-hover { syntax: '<color>'; inherits: true; initial-value: #e6b51c; }
+@property --done-from { syntax: '<color>'; inherits: true; initial-value: #e0b000; }
+@property --hero-top { syntax: '<color>'; inherits: true; initial-value: rgba(27, 34, 96, 0.9); }
+@property --hero-bottom { syntax: '<color>'; inherits: true; initial-value: rgba(22, 28, 82, 0.96); }
+@property --hero-glow { syntax: '<color>'; inherits: true; initial-value: rgba(242, 194, 48, 0.14); }
+
 /* NU Fairview navy and gold on quiet neutrals. Gold is an accent, never a fill for big areas.
    The names say navy/gold, but they mean "brand dark" and "brand accent": BulSU swaps them below. */
 :root {
@@ -45,6 +59,10 @@
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'ss01';
+  transition:
+    --navy 0.7s ease, --navy-2 0.7s ease, --blue 0.7s ease, --blue-soft 0.7s ease,
+    --gold 0.7s ease, --gold-soft 0.7s ease, --gold-ink 0.7s ease, --gold-hover 0.7s ease,
+    --done-from 0.7s ease, --hero-top 0.7s ease, --hero-bottom 0.7s ease, --hero-glow 0.7s ease;
 }
 
 /* Bulacan State University: deep brown, copper and orange from the BulSU seal */
@@ -232,4 +250,24 @@ textarea { resize: vertical; }
 @media (max-width: 560px) {
   .form-grid { grid-template-columns: 1fr; }
   h1 { font-size: 1.35rem; }
+}
+
+/* Switching schools: logo turns over, school name fades, rows come in one after another. */
+@keyframes logo-turn {
+  from { opacity: 0; transform: perspective(400px) rotateY(-90deg) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes text-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes row-in { from { opacity: 0; transform: translateY(8px); } }
+
+.is-switching .brand__logo { animation: logo-turn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.is-switching .brand__sub { animation: text-in 0.5s ease 0.15s both; }
+.is-switching .roster__list > li {
+  animation: row-in 0.4s ease both;
+  animation-delay: calc(min(var(--i, 0), 12) * 35ms + 0.1s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  .is-switching .brand__logo, .is-switching .brand__sub, .is-switching .roster__list > li { animation: none; }
 }

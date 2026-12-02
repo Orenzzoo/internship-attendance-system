@@ -7,6 +7,10 @@ import './styles/progress.css'
 import './styles/kiosk.css'
 import App from './App'
 import AttendanceProvider from './store/AttendanceProvider'
+import { savedSchoolId } from './schools'
+
+// Apply the saved school's colors before the first paint, so it doesn't blend in from NU on load.
+document.documentElement.dataset.school = savedSchoolId()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

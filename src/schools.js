@@ -30,3 +30,22 @@ export function getSchool(id) {
 export function otherSchool(id) {
   return SCHOOLS.find((s) => s.id !== id) || SCHOOLS[0]
 }
+
+const SCHOOL_KEY = 'ojt-attendance:school'
+
+// The school this laptop showed last time.
+export function savedSchoolId() {
+  try {
+    return localStorage.getItem(SCHOOL_KEY) || SCHOOLS[0].id
+  } catch {
+    return SCHOOLS[0].id
+  }
+}
+
+export function saveSchoolId(id) {
+  try {
+    localStorage.setItem(SCHOOL_KEY, id)
+  } catch {
+    // storage blocked: the choice lasts for this visit only
+  }
+}

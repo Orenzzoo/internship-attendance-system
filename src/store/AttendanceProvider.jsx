@@ -3,20 +3,11 @@ import { AttendanceContext } from './context'
 import { api, isDemo } from '../api'
 import { isOpen } from '../utils/stats'
 import { toDateKey } from '../utils/time'
-import { SCHOOLS, getSchool } from '../schools'
+import { getSchool, savedSchoolId, saveSchoolId } from '../schools'
 
 // Lunch break taken off clocked shifts longer than 5 hours.
 const BREAK_MINUTES = 60
 const REFRESH_MS = 30000
-const SCHOOL_KEY = 'ojt-attendance:school'
-
-function loadSchoolId() {
-  try {
-    return localStorage.getItem(SCHOOL_KEY) || SCHOOLS[0].id
-  } catch {
-    return SCHOOLS[0].id
-  }
-}
 
 // One shared laptop: everyone's entries are loaded, any student can time in or out.
 export default function AttendanceProvider({ children }) {
@@ -27,7 +18,7 @@ export default function AttendanceProvider({ children }) {
   const [saveError, setSaveError] = useState('')
   const [busy, setBusy] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
-  const [schoolId, setSchoolId] = useState(loadSchoolId)
+  const [schoolId, setSchoolId] = useState(savedSchoolId)
   const school = getSchool(schoolId)
 
   // Colors, tab title and icon follow the school on screen. The laptop remembers the choice.
@@ -36,11 +27,7 @@ export default function AttendanceProvider({ children }) {
     document.title = `OJT Attendance · ${school.short}`
     const icon = document.querySelector('link[rel="icon"]')
     if (icon) icon.href = school.favicon
-    try {
-      localStorage.setItem(SCHOOL_KEY, school.id)
-    } catch {
-      // storage blocked: the choice lasts for this visit only
-    }
+    saveSchoolId(school.id)
   }, [school])
 
   useEffect(() => {
