@@ -1,10 +1,13 @@
 import { useAttendance } from './store/context'
 import StatusScreen from './components/StatusScreen'
 import KioskPage from './pages/KioskPage'
+import LoginPage from './pages/LoginPage'
 
 export default function App() {
-  const { status, loadError, reload, school } = useAttendance()
+  const { user, signOut, status, loadError, reload, school } = useAttendance()
 
+  if (user === undefined) return <StatusScreen title="Loading…" />
+  if (!user) return <LoginPage />
   if (status === 'loading') return <StatusScreen title="Loading the class list…" />
   if (status === 'error') {
     return (
@@ -19,7 +22,10 @@ export default function App() {
   return (
     <div className="app">
       <KioskPage />
-      <footer className="footer">{school.name} · On-the-job training</footer>
+      <footer className="footer">
+        {school.name} · On-the-job training
+        <button type="button" className="link-btn footer__signout" onClick={signOut}>Sign out</button>
+      </footer>
     </div>
   )
 }

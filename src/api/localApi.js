@@ -38,7 +38,50 @@ function newId() {
 
 const copy = (value) => JSON.parse(JSON.stringify(value))
 
+// Demo sign-in: any username and password works, and it lasts until the tab closes.
+const AUTH_KEY = 'nu-ojt-demo:user'
+const authListeners = new Set()
+
+function demoUser() {
+  try {
+    const name = sessionStorage.getItem(AUTH_KEY)
+    return name ? { id: 'demo-user', email: name } : null
+  } catch {
+    return null
+  }
+}
+
+function setDemoUser(name) {
+  try {
+    if (name) sessionStorage.setItem(AUTH_KEY, name)
+    else sessionStorage.removeItem(AUTH_KEY)
+  } catch {
+    // storage blocked: sign-in lasts until the page reloads
+  }
+  const user = name ? { id: 'demo-user', email: name } : null
+  authListeners.forEach((fn) => fn(user))
+  return user
+}
+
 export const localApi = {
+  async getUser() {
+    return demoUser()
+  },
+
+  onAuthChange(callback) {
+    authListeners.add(callback)
+    return () => authListeners.delete(callback)
+  },
+
+  async signIn(username, password) {
+    if (!username.trim() || !password) throw new Error('Wrong username or password.')
+    return setDemoUser(username.trim())
+  },
+
+  async signOut() {
+    setDemoUser(null)
+  },
+
   async listStudents() {
     return copy(read().students)
   },

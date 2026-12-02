@@ -4,6 +4,7 @@ import { api, isDemo } from '../api'
 import { isOpen } from '../utils/stats'
 import { toDateKey } from '../utils/time'
 import { getSchool, savedSchoolId, saveSchoolId } from '../schools'
+import { useAuth } from './useAuth'
 
 // Lunch break taken off clocked shifts longer than 5 hours.
 const BREAK_MINUTES = 60
@@ -11,6 +12,9 @@ const REFRESH_MS = 30000
 
 // One shared laptop: everyone's entries are loaded, any student can time in or out.
 export default function AttendanceProvider({ children }) {
+  const { user, signIn, signOut } = useAuth()
+  // Token refreshes hand back a new user object; only a different account should reload the data.
+  const userId = user?.id
   const [students, setStudents] = useState([])
   const [entries, setEntries] = useState([])
   const [status, setStatus] = useState('loading') // loading | ready | error
@@ -30,7 +34,13 @@ export default function AttendanceProvider({ children }) {
     saveSchoolId(school.id)
   }, [school])
 
+  // Nothing is loaded until the station account is signed in.
   useEffect(() => {
+    if (!userId) {
+      setStudents([])
+      setEntries([])
+      return
+    }
     let cancelled = false
     setStatus('loading')
     Promise.all([api.listStudents(), api.listAllEntries()])
@@ -46,10 +56,11 @@ export default function AttendanceProvider({ children }) {
         setStatus('error')
       })
     return () => { cancelled = true }
-  }, [reloadKey])
+  }, [reloadKey, userId])
 
   // Pick up time-ins made on other devices.
   useEffect(() => {
+    if (!userId) return undefined
     const refresh = () => {
       if (document.visibilityState !== 'visible') return
       api.listAllEntries().then(setEntries).catch(() => {})
@@ -60,7 +71,7 @@ export default function AttendanceProvider({ children }) {
       clearInterval(id)
       document.removeEventListener('visibilitychange', refresh)
     }
-  }, [])
+  }, [userId])
 
   // Runs a save, shows a message if it fails, and blocks double taps meanwhile.
   const run = useCallback(async (task) => {
@@ -138,8 +149,9 @@ export default function AttendanceProvider({ children }) {
     students: students.filter((s) => s.school === school.id),
     school,
     setSchool: setSchoolId,
+    user, signIn, signOut,
     entries, status, loadError, saveError, busy, isDemo, ...actions,
-  }), [students, school, entries, status, loadError, saveError, busy, actions])
+  }), [students, school, user, signIn, signOut, entries, status, loadError, saveError, busy, actions])
 
   return <AttendanceContext.Provider value={value}>{children}</AttendanceContext.Provider>
 }

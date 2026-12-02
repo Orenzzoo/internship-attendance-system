@@ -30,30 +30,31 @@ create table if not exists public.entries (
 
 create index if not exists entries_student_date on public.entries (student_id, date);
 
--- Row level security. There is no login: anyone with the site link can read
--- the class list and add or change entries. Students can't be added from the app.
+-- Row level security. Only the signed-in station account (Supabase > Authentication)
+-- can read the class list and add or change entries. Students can't be added from the app.
 alter table public.students enable row level security;
 alter table public.entries enable row level security;
 
-drop policy if exists "Anyone can read students" on public.students;
-create policy "Anyone can read students" on public.students
-  for select to anon, authenticated using (true);
+drop policy if exists "Signed in can read students" on public.students;
+create policy "Signed in can read students" on public.students
+  for select to authenticated using (true);
 
-drop policy if exists "Anyone can read entries" on public.entries;
-create policy "Anyone can read entries" on public.entries
-  for select to anon, authenticated using (true);
+drop policy if exists "Signed in can read entries" on public.entries;
+create policy "Signed in can read entries" on public.entries
+  for select to authenticated using (true);
 
-drop policy if exists "Anyone can add entries" on public.entries;
-create policy "Anyone can add entries" on public.entries
-  for insert to anon, authenticated with check (true);
+drop policy if exists "Signed in can add entries" on public.entries;
+create policy "Signed in can add entries" on public.entries
+  for insert to authenticated with check (true);
 
-drop policy if exists "Anyone can edit entries" on public.entries;
-create policy "Anyone can edit entries" on public.entries
-  for update to anon, authenticated using (true) with check (true);
+drop policy if exists "Signed in can edit entries" on public.entries;
+create policy "Signed in can edit entries" on public.entries
+  for update to authenticated using (true) with check (true);
 
-drop policy if exists "Anyone can delete entries" on public.entries;
-create policy "Anyone can delete entries" on public.entries
-  for delete to anon, authenticated using (true);
+drop policy if exists "Signed in can delete entries" on public.entries;
+create policy "Signed in can delete entries" on public.entries
+  for delete to authenticated using (true);
 
-grant select on public.students to anon, authenticated;
-grant select, insert, update, delete on public.entries to anon, authenticated;
+revoke all on public.students, public.entries from anon;
+grant select on public.students to authenticated;
+grant select, insert, update, delete on public.entries to authenticated;

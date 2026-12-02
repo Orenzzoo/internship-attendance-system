@@ -33,8 +33,10 @@ is shared. The laptop remembers which school it was showing. Schools are set up 
 Hours are saved in a [Supabase](https://supabase.com) database (free tier is plenty), so every
 device shows the same class list and hours.
 
-There is no login. Anyone with the site link can see the class list and add or change entries.
-That keeps it simple for a class; just don't share the link outside the group.
+The site asks for one shared station login before it shows anything. The office laptop signs in
+once and stays signed in until someone presses **Sign out** at the bottom of the page. The database
+itself only answers signed-in requests, so the public key in the site's code can't read or change
+anything on its own.
 
 Without Supabase settings the app runs in **demo mode**: sample students, saved in that browser only.
 
@@ -45,10 +47,15 @@ Without Supabase settings the app runs in **demo mode**: sample students, saved 
 3. Copy `supabase/seed.example.sql` to `supabase/seed.local.sql`, put in your class's names and
    sections, and run it in the SQL Editor. (`seed.local.sql` is ignored by git, so names stay out
    of this public repo.)
-4. In **Project Settings → API** (or **Data API**), copy the **Project URL** and the
+4. Create the station login: **Authentication → Users → Add user → Create new user**. Use the
+   email `<username>@attendance.local` (the sign-in screen adds `@attendance.local` to the
+   username), set the password, and tick **Auto Confirm User**. Then turn off new sign-ups in
+   **Authentication → Sign In / Providers → Allow new users to sign up**, so nobody can make their
+   own account with the public key.
+5. In **Project Settings → API** (or **Data API**), copy the **Project URL** and the
    **anon / publishable** key. Never use the `service_role` / secret key in the app.
-5. For local development, copy `.env.example` to `.env` and fill in both values.
-6. For the live site, connect Supabase to the Vercel project (the integration adds
+6. For local development, copy `.env.example` to `.env` and fill in both values.
+7. For the live site, connect Supabase to the Vercel project (the integration adds
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which the app reads), or
    add `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` yourself.
 
